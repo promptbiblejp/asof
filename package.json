@@ -1,0 +1,14 @@
+{
+  "name": "asof",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Backtest on the coins that actually existed that day, delisted ones included.",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "data": "node --env-file-if-exists=.env scripts/fetch.mjs",
+    "start": "node scripts/serve.mjs"
+  }
+}
