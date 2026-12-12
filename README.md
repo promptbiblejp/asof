@@ -4,6 +4,8 @@
 
 **Try it:** https://promptbiblejp.github.io/asof/ (nothing to install, no wallet needed)
 
+**Demo video (2:39):** https://x.com/PromptBible_dev/status/2131840903304388901
+
 Most crypto backtests start from today's coin list. Every token that was delisted since then is
 already missing, so the test only ever buys coins that survived. The result looks better than
 anything a trader could have got.
@@ -195,4 +197,8 @@ tests/             node --test
 ## Credits
 
 Data provided by [CoinGecko](https://www.coingecko.com). Powered by [CoinGecko API](https://www.coingecko.com/en/api/).
+
+Music in the demo video: "Marty Gots a Plan" Kevin MacLeod (incompetech.com), licensed under
+[Creative Commons: By Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 Not affiliated with CoinGecko or the Solana Foundation. MIT licence.
