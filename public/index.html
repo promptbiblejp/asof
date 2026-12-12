@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>As Of: backtest on the coins that existed that day</title>
+  <meta name="description" content="Run one rule twice on Solana tokens: on today's survivors, and on the coins that actually existed that day, delisted ones included. See how much of the return was never there.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">As&nbsp;Of</a>
+    <span class="tag">Solana tokens · point-in-time backtest</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Your backtest only knows the coins that lived.</h1>
+      <p class="lede">Start from today's coin list and every token that was delisted is already gone from your test. As Of runs the same rule twice: on the survivors, and on the Solana tokens that were really there that day.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="rule-h">
+      <h2 id="rule-h">The rule</h2>
+      <form id="rule" class="controls">
+        <label>Hold the top <select name="n"><option>5</option><option>10</option><option>20</option><option selected>50</option><option>100</option></select> by market cap</label>
+        <label>Weighting <select name="weighting"><option value="equal" selected>Equal</option><option value="cap">Market cap</option></select></label>
+        <label>Rebalance every <select name="rebalanceDays"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option></select></label>
+        <label>Trading cost <select name="feeBps"><option value="0">0%</option><option value="30" selected>0.30%</option><option value="100">1.00%</option><option value="300">3.00%</option></select></label>
+        <label>From <input type="date" name="from"></label>
+        <label>To <input type="date" name="to"></label>
+        <label>A delisted holding is <select name="delistRecovery"><option value="0" selected>written off</option><!-- applies to any holding whose price history ends --><option value="0.5">sold for half its last price</option><option value="1">sold at its last price</option></select></label>
+      </form>
+      <p id="status" class="status" role="status">Loading the dataset…</p>
+    </section>
+
+    <section id="result" hidden>
+      <div class="verdict" id="verdict"></div>
+
+      <div class="panel">
+        <h2>Value of 1 USD</h2>
+        <div class="legend"><span class="key k-asof"></span>As it was <span class="key k-surv"></span>Survivors only</div>
+        <svg id="chart" viewBox="0 0 900 360" role="img" aria-labelledby="chart-t"><title id="chart-t">Equity curves</title></svg>
+        <p class="src">Data provided by <a href="https://www.coingecko.com" rel="noopener">CoinGecko</a>.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Return and risk</h2>
+        <div class="scroll"><table id="numbers"></table></div>
+        <p class="note">Volatility and Sharpe are annualised from daily values, with a zero risk-free rate. Costs are charged on every unit of notional traded at a rebalance. Past results say nothing certain about the future.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Holdings that stopped trading</h2>
+        <p class="note" id="deaths-note"></p>
+        <div class="scroll"><table id="deaths"></table></div>
+        <p class="src">Source: <a href="https://www.coingecko.com" rel="noopener">CoinGecko</a>.</p>
+      </div>
+
+      <div class="panel" id="record">
+        <h2>Put this run on record</h2>
+        <p class="note first">A backtest that can be quietly re-run until it looks good proves little. Stamp this run on Solana and the dataset, the rule and the result are fixed in one memo transaction, dated by the chain. Anyone can open the receipt here, repeat the run and see whether the numbers still match.</p>
+        <p class="memo"><code id="memo"></code></p>
+        <div class="controls">
+          <label>Network <select id="net"><option value="devnet" selected>Devnet (free test network)</option><option value="mainnet">Mainnet</option></select></label>
+          <div id="wallets" class="buttons"></div>
+        </div>
+        <p id="stamp-status" class="status" role="status"></p>
+
+        <h3>Check a receipt</h3>
+        <form id="check" class="controls">
+          <label class="grow">Transaction signature <input name="signature" autocomplete="off" spellcheck="false" placeholder="Paste a Solana transaction signature"></label>
+          <button type="submit">Check</button>
+        </form>
+        <div id="check-result" class="check-result" role="status"></div>
+        <p class="note">The memo holds no personal data: a short fingerprint of the dataset, the rule, and a fingerprint of the result. Stamping costs only the network fee and moves no funds.</p>
+      </div>
+
+      <div class="panel">
+        <h2>What this test can and cannot see</h2>
+        <ul id="coverage" class="plain"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Powered by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko API</a>. Not affiliated with CoinGecko. A research tool, not investment advice.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
